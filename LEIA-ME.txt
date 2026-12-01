@@ -1,0 +1,8 @@
+PORTAL TAC — MVP para homologação técnica, não publicar sem revisão de segurança.
+Python 3.11+, SQLite 3.35+. Instale requirements.txt em ambiente virtual.
+Crie diretório privado fora da raiz pública e copie a planilha original Auditoria_TAC_CIOT.xlsx para ele. Não substitua nem reordene a base enquanto houver alterações registradas.
+Configure PRIVATE_DIR com o caminho absoluto, SECRET_KEY com segredo aleatório longo, ADMIN_PASSWORD_HASH com hash Werkzeug (generate_password_hash). Não coloque segredos no código.
+Execute gunicorn --workers 2 --bind 127.0.0.1:8000 app:app em Linux, atrás de proxy HTTPS. Para teste local apenas, LOCAL_TEST=1 e flask --app app run.
+Acesse /admin para emitir códigos individuais após conferir identidade. Entregue por canal previamente verificado. / é o portal do motorista. Códigos de uso único, 24h. Sessões de 15 minutos. Não há SMS automático.
+A empresa aprova alterações individualmente e baixa o Excel atualizado. A planilha original fica intacta; SQLite guarda solicitações. Alterações aprovadas invalidam a liberação da linha para nova conferência. Dados locais derivados originalmente fixos podem precisar de nova auditoria. Não há validação ANTT, eFrete ou bancária.
+Antes de publicar: implementar contas administrativas individuais com MFA, limitação de tentativas no proxy, logs de acesso sem dados pessoais, criptografia de disco e backups, revisão de LGPD, testes de segurança, política de retenção, processo de correção de registros duplicados e validação das fórmulas exportadas. Não hospedar a planilha ou SQLite em diretório público. Não enviar a planilha por e-mail aberto. O pacote não contém dados reais.
